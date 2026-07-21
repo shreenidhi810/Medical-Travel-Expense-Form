@@ -1,6 +1,5 @@
 # Medical-Travel-Expense-Form
 
-# Medical and Travel Expense Request
 
 ## Overview
 This project recreates the **Medical and Travel Expense Request** PDF using **HTML, CSS, and JavaScript**. The report is generated dynamically using JavaScript and supports different datasets.
