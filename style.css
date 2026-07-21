@@ -1,0 +1,244 @@
+:root {
+  --ink: #161616;
+  --blue: #0d4f86;
+  --line: #1b1b1b;
+  --paper: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #e8edf0;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.demo-bar {
+  min-height: 55px;
+  padding: 10px max(20px, calc((100vw - 1080px) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  background: #163d5c;
+  font: 700 14px/1.2 "Trebuchet MS", Arial, sans-serif;
+}
+
+.demo-bar button {
+  margin-left: 7px;
+  padding: 8px 11px;
+  border: 1px solid #b7d0e2;
+  border-radius: 3px;
+  color: #173c59;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo-bar button:hover {
+  background: #dcebf5;
+}
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 18px auto;
+  padding: 13mm 12mm 17mm;
+  position: relative;
+  background: var(--paper);
+  box-shadow: 0 3px 14px #9ca7ae;
+}
+
+.letterhead {
+  display: grid;
+  grid-template-columns: 1.25fr 1.2fr 1.45fr;
+  align-items: start;
+  gap: 14px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.brand-mark {
+  padding-top: 4px;
+}
+
+.brand-mark img {
+  display: block;
+  width: 170px;
+  max-width: 100%;
+}
+
+.office-address {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.form-title {
+  padding-left: 8px;
+}
+
+.form-title h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.claim-box {
+  display: inline-block;
+  padding: 7px 9px;
+  border: 2px solid var(--ink);
+  font-size: 14px;
+}
+
+.request-note {
+  margin: 27px 0 23px;
+  font-size: 16px;
+}
+
+.data-text {
+  color: #154f89;
+}
+
+.expense-section {
+  margin: 0 0 22px;
+}
+
+.expense-section h2 {
+  margin: 0 0 13px;
+  font-size: 18px;
+}
+
+.help-text {
+  margin: -2px 0 14px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+}
+
+.report-table th,
+.report-table td {
+  padding: 4px 5px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.report-table th {
+  font-weight: normal;
+}
+
+.report-table td {
+  color: #164d86;
+}
+
+.page-footer {
+  position: absolute;
+  right: 12mm;
+  bottom: 10mm;
+  left: 12mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  font: 11px/1.25 "Trebuchet MS", Arial, sans-serif;
+}
+
+.page-footer .submitted {
+  text-align: right;
+}
+
+.page-footer .page-number {
+  margin-left: 14px;
+  text-align: right;
+}
+
+.privacy-row {
+  margin-top: 30px;
+  padding-top: 17px;
+  border-top: 1px solid #aaaaaa;
+  font-size: 16px;
+}
+
+.privacy-row input {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  accent-color: #111111;
+}
+
+.privacy-row a {
+  color: #0874b9;
+}
+
+@media (max-width: 900px) {
+  .sheet {
+    width: 100%;
+    min-height: auto;
+    margin: 0;
+    padding: 24px 18px 82px;
+    box-shadow: none;
+  }
+
+  .demo-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .demo-bar button {
+    margin: 6px 4px 0 0;
+  }
+
+  .letterhead {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .form-title {
+    padding-left: 0;
+  }
+
+  .report-table {
+    min-width: 650px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+  }
+}
